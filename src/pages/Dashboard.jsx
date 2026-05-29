@@ -9,20 +9,21 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
-
   const fetchStats = async () => {
     try {
       const res = await API.get("/dashboard/stats");
       setStats(res.data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load statistics");
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchStats();
+  }, []);
 
   const statCards = [
     {
@@ -33,6 +34,7 @@ const Dashboard = () => {
       bgGlow: "bg-blue-500/10",
       change: "+2 this month",
       changeColor: "text-emerald-600",
+      path: "/instructors",
     },
     {
       title: "Total Courses",
@@ -42,6 +44,7 @@ const Dashboard = () => {
       bgGlow: "bg-violet-500/10",
       change: "+1 new course",
       changeColor: "text-emerald-600",
+      path: "/courses",
     },
     {
       title: "Total Lectures",
@@ -51,6 +54,7 @@ const Dashboard = () => {
       bgGlow: "bg-amber-500/10",
       change: "12 scheduled",
       changeColor: "text-amber-600",
+      path: "/lectures",
     },
     {
       title: "Upcoming",
@@ -60,6 +64,7 @@ const Dashboard = () => {
       bgGlow: "bg-emerald-500/10",
       change: "No conflicts",
       changeColor: "text-emerald-600",
+      path: "/lectures",
     },
   ];
 
@@ -83,6 +88,7 @@ const Dashboard = () => {
         {statCards.map((card, i) => (
           <div
             key={i}
+            onClick={() => navigate(card.path)}
             className="bg-white rounded-2xl border border-slate-200/60 p-5 flex flex-col gap-4 hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300 group cursor-pointer relative overflow-hidden"
           >
             {/* Background glow */}
